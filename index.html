@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 Billion Health Asset — Dr. Dattappayya Desai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --leaf: #2B5C3F;
+    --leaf-mid: #3D7A56;
+    --leaf-light: #D4EDE0;
+    --leaf-pale: #F0F8F3;
+    --turmeric: #C8831A;
+    --turmeric-light: #FDF3E3;
+    --cream: #FAF8F4;
+    --ink: #1C1C1A;
+    --ink-mid: #4A4A46;
+    --ink-soft: #7A7A74;
+    --border: rgba(43,92,63,0.15);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--leaf);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--turmeric); }
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-mid);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--leaf); }
+  .nav-cta {
+    background: var(--leaf);
+    color: #fff !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--leaf-mid) !important; color: #fff !important; }
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 130px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,237,224,0.6) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--turmeric-light);
+    color: var(--turmeric);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(200,131,26,0.25);
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--leaf);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--ink-mid);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--leaf);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--leaf);
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--leaf-mid); border-color: var(--leaf-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(43,92,63,0.25); }
+  .btn-secondary {
+    color: var(--leaf);
+    padding: 0.85rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 2px solid var(--leaf);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--leaf-pale); }
+  .hero-trust {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .trust-item { text-align: center; }
+  .trust-num {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--leaf);
+    display: block;
+  }
+  .trust-label {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-card-main {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(43,92,63,0.1);
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+    z-index: 2;
+  }
+  .doc-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--leaf) 0%, var(--leaf-mid) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1.2rem;
+    border: 3px solid var(--leaf-light);
+  }
+  .doc-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .doc-title {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .doc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    background: var(--leaf-pale);
+    color: var(--leaf);
+    border: 1px solid var(--border);
+  }
+  .card-stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .card-stat {
+    background: var(--leaf-pale);
+    border-radius: 12px;
+    padding: 0.8rem;
+    text-align: center;
+  }
+  .card-stat-n {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--leaf);
+    display: block;
+  }
+  .card-stat-l {
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .floating-pill {
+    position: absolute;
+    background: #fff;
+    border-radius: 100px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    white-space: nowrap;
+    z-index: 3;
+  }
+  .pill-1 { top: -20px; right: -30px; color: var(--leaf); }
+  .pill-2 { bottom: 20px; left: -40px; color: var(--turmeric); }
+  .pill-3 { top: 50%; right: -50px; transform: translateY(-50%); color: var(--leaf); }
+
+  /* SECTION SHARED */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--turmeric);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--leaf); }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--ink-mid);
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* SERVICES */
+  .services { background: #fff; }
+  .services-header { text-align: center; margin-bottom: 4rem; }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2.2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(43,92,63,0.12); }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--leaf), var(--turmeric));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--leaf-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+    transition: transform 0.3s;
+  }
+  .service-card:hover .service-icon { transform: scale(1.1); }
+  .service-card h4 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .service-price {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--leaf);
+    background: var(--leaf-pale);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    display: inline-block;
+  }
+
+  /* PRICING */
+  .pricing { background: var(--leaf-pale); }
+  .pricing-header { text-align: center; margin-bottom: 4rem; }
+  .pricing-header .section-sub { margin: 0 auto; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .pricing-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(43,92,63,0.12); }
+  .pricing-card.featured {
+    border: 2px solid var(--leaf);
+    transform: scale(1.05);
+  }
+  .pricing-card.featured:hover { transform: scale(1.05) translateY(-6px); }
+  .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--turmeric);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .pricing-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .pricing-desc {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+  .pricing-price {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--leaf);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .pricing-period {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+  .pricing-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+  .pricing-features li {
+    font-size: 0.88rem;
+    color: var(--ink-mid);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--leaf);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .pricing-features li:last-child { border-bottom: none; }
+  .pricing-btn {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ABOUT */
+  .about { background: #fff; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--leaf-pale);
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+  }
+  .about-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--leaf) 0%, #1F4A2E 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    border: 4px solid var(--leaf-light);
+  }
+  .credentials { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+  .cred {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.875rem;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+  .cred-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--leaf);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .about-content h3 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+    line-height: 1.3;
+  }
+  .about-content p {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+  .about-philosophy {
+    background: var(--leaf-pale);
+    border-left: 4px solid var(--leaf);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 12px 12px 0;
+    margin-top: 1.5rem;
+  }
+  .about-philosophy p {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--leaf);
+    margin: 0;
+  }
+
+  /* BLOG */
+  .blog { background: var(--cream); }
+  .blog-header { text-align: center; margin-bottom: 4rem; }
+  .blog-header .section-sub { margin: 0 auto; }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .blog-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .blog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(43,92,63,0.12); }
+  .blog-image {
+    height: 180px;
+    background: linear-gradient(135deg, var(--leaf-light) 0%, var(--leaf-pale) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+  .blog-content { padding: 1.8rem; }
+  .blog-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--turmeric);
+    margin-bottom: 0.6rem;
+  }
+  .blog-card h4 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .blog-card p {
+    font-size: 0.88rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .blog-date {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  /* CONTACT & BOOKING */
+  .contact { background: var(--ink); color: #fff; }
+  .contact .section-label { color: var(--turmeric); }
+  .contact .section-title { color: #fff; }
+  .contact .section-sub { color: rgba(255,255,255,0.65); max-width: 100%; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .contact-info h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    color: var(--turmeric);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .contact-item h5 { font-size: 0.95rem; font-weight: 500; color: #fff; margin-bottom: 0.2rem; }
+  .contact-item p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+  .contact-item a { color: var(--leaf-light); text-decoration: none; transition: color 0.2s; }
+  .contact-item a:hover { color: #fff; }
+
+  .form-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .form-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+  .form-card .form-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--leaf-light);
+    background: rgba(255,255,255,0.1);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group select option { background: var(--ink); color: #fff; }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    padding: 1rem;
+  }
+  .form-success {
+    display: none;
+    background: var(--leaf-pale);
+    border: 1px solid var(--leaf);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .form-success.show { display: block; }
+  .form-success h4 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--leaf);
+    margin-bottom: 0.3rem;
+  }
+  .form-success p {
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+  }
+
+  /* BOOKING SECTION */
+  .booking { background: var(--leaf); color: #fff; padding: 80px 5%; }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .booking-content h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .booking-content h2 em { font-style: italic; color: var(--leaf-light); }
+  .booking-content p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .booking-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .booking-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .booking-step h5 { font-size: 0.95rem; font-weight: 500; color: #fff; margin-bottom: 0.2rem; }
+  .booking-step p { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin: 0; }
+  .booking-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .booking-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+  .booking-card .form-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+  }
+  .booking-card .form-group label { color: rgba(255,255,255,0.7); }
+  .booking-card .form-group input,
+  .booking-card .form-group select {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+  .booking-card .form-group input:focus,
+  .booking-card .form-group select:focus {
+    border-color: var(--leaf-light);
+    background: rgba(255,255,255,0.15);
+  }
+  .booking-card .form-group input::placeholder { color: rgba(255,255,255,0.4); }
+  .booking-card .form-group select option { background: var(--leaf); color: #fff; }
+  .btn-white-full {
+    background: #fff;
+    color: var(--leaf);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-white-full:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    padding: 3rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .footer-logo span { color: var(--turmeric); }
+  footer p { font-size: 0.82rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--leaf-light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero-content > * { animation: fadeUp 0.7s ease both; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.4s; }
+  .hero-card-main { animation: fadeUp 0.8s 0.3s ease both; }
+  .floating-pill { animation: float 4s ease-in-out infinite; }
+  .pill-1 { animation-delay: 0s; }
+  .pill-2 { animation-delay: 1.5s; }
+  .pill-3 { animation-delay: 0.8s; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+    .hero-sub { margin: 0 auto 2rem; }
+    .hero-actions { justify-content: center; }
+    .hero-trust { justify-content: center; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .pricing-card.featured { transform: scale(1); }
+    .pricing-card.featured:hover { transform: scale(1) translateY(-6px); }
+    .about-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .booking-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: block; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">1B Health <span>Asset</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now →</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" style="display:none; position:fixed; top:68px; left:0; right:0; background:rgba(250,248,244,0.98); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); z-index:99; padding:1.5rem 5%;">
+  <ul style="list-style:none; display:flex; flex-direction:column; gap:1rem;">
+    <li><a href="#home" style="font-size:0.9rem; font-weight:500; color:var(--ink-mid); text-decoration:none; text-transform:uppercase; letter-spacing:0.04em;" onclick="toggleMobileMenu()">Home</a></li>
+    <li><a href="#services" style="font-size:0.9rem; font-weight:500; color:var(--ink-mid); text-decoration:none; text-transform:uppercase; letter-spacing:0.04em;" onclick="toggleMobileMenu()">Services</a></li>
+    <li><a href="#pricing" style="font-size:0.9rem; font-weight:500; color:var(--ink-mid); text-decoration:none; text-transform:uppercase; letter-spacing:0.04em;" onclick="toggleMobileMenu()">Pricing</a></li>
+    <li><a href="#about" style="font-size:0.9rem; font-weight:500; color:var(--ink-mid); text-decoration:none; text-transform:uppercase; letter-spacing:0.04em;" onclick="toggleMobileMenu()">About</a></li>
+    <li><a href="#blog" style="font-size:0.9rem; font-weight:500; color:var(--ink-mid); text-decoration:none; text-transform:uppercase; letter-spacing:0.04em;" onclick="toggleMobileMenu()">Blog</a></li>
+    <li><a href="#contact" style="font-size:0.9rem; font-weight:500; color:var(--ink-mid); text-decoration:none; text-transform:uppercase; letter-spacing:0.04em;" onclick="toggleMobileMenu()">Contact</a></li>
+    <li><a href="#booking" style="font-size:0.9rem; font-weight:600; color:var(--leaf); text-decoration:none; text-transform:uppercase; letter-spacing:0.04em;" onclick="toggleMobileMenu()">Book Now →</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">BAMS Doctor · 25 Years Experience · Online Consulting</div>
+    <h1>Build Your Health.<br>Build Your <em>Wealth.</em></h1>
+    <p class="hero-sub">Dr. Dattappayya Desai helps you reverse Diabetes & Blood Pressure through evidence-based lifestyle medicine — not lifelong prescriptions. Online health consulting from anywhere in India.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book a Consultation →</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span class="trust-num">25+</span>
+        <span class="trust-label">Years Clinical Practice</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">1B</span>
+        <span class="trust-label">Health Asset Vision</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">90</span>
+        <span class="trust-label">Day Reversal Program</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="doc-avatar">DD</div>
+      <div class="doc-name">Dr. Dattappayya Desai</div>
+      <div class="doc-title">BAMS · Health Mentor | Researcher | Advocate<br>Ayurvedic & Lifestyle Medicine Physician</div>
+      <div class="doc-tags">
+        <span class="tag">Diabetes Reversal</span>
+        <span class="tag">Hypertension</span>
+        <span class="tag">Ayurveda</span>
+        <span class="tag">Online Consulting</span>
+      </div>
+      <div class="card-stat-row">
+        <div class="card-stat">
+          <span class="card-stat-n">Type 2</span>
+          <span class="card-stat-l">Diabetes Reversal</span>
+        </div>
+        <div class="card-stat">
+          <span class="card-stat-n">Online</span>
+          <span class="card-stat-l">Pan-India Consulting</span>
+        </div>
+      </div>
+    </div>
+    <div class="floating-pill pill-1">✅ Medicine-Free Protocol</div>
+    <div class="floating-pill pill-2">🌿 Ayurveda + Modern Science</div>
+    <div class="floating-pill pill-3">📍 Gadag, Karnataka · Online</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Health solutions that <em>actually work.</em></h2>
+    <p class="section-sub">Evidence-based online consulting and health products designed to reverse chronic conditions — not just manage them.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🩺</div>
+      <h4>1-on-1 Online Consultation</h4>
+      <p>Personal video consultation with Dr. Desai. Complete health assessment, root cause analysis, and a personalized reversal protocol delivered to you.</p>
+      <span class="service-price">Starting at ₹499</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📋</div>
+      <h4>90-Day Reversal Program</h4>
+      <p>The flagship program covering food, movement, sleep, stress, and Ayurvedic support. Weekly check-ins and milestone tracking for lasting results.</p>
+      <span class="service-price">₹1,999 (Launch ₹199)</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🥗</div>
+      <h4>Personalized Diet Plan</h4>
+      <p>Custom meal plans using traditional Indian foods that regulate blood sugar and blood pressure naturally. No expensive imported superfoods.</p>
+      <span class="service-price">₹799</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🧘</div>
+      <h4>Yoga & Movement Protocol</h4>
+      <p>30-minute daily routines tailored for diabetics and hypertension patients. No gym needed. Designed for home practice with video guidance.</p>
+      <span class="service-price">₹599</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌿</div>
+      <h4>Ayurvedic Health Products</h4>
+      <p>Curated, lab-tested Ayurvedic formulations with modern clinical evidence. No commission-driven supplements — only what actually helps.</p>
+      <span class="service-price">Shop Now →</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <h4>Health Monitoring Kit</h4>
+      <p>Track your own progress with our monitoring guide. Learn to read your numbers and communicate effectively with your doctor about reducing medication.</p>
+      <span class="service-price">₹399</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header reveal">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Invest in your <em>health asset.</em></h2>
+    <p class="section-sub">Transparent pricing. No hidden fees. No fake urgency. Just real value for real transformation.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="pricing-name">Starter</div>
+      <div class="pricing-desc">For those beginning their health journey</div>
+      <div class="pricing-price">₹499</div>
+      <div class="pricing-period">One-time consultation</div>
+      <ul class="pricing-features">
+        <li>45-min Video Consultation</li>
+        <li>Health Assessment Report</li>
+        <li>Basic Diet Guidelines</li>
+        <li>1 Follow-up Email</li>
+      </ul>
+      <a href="#booking" class="btn-primary pricing-btn">Get Started →</a>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="pricing-name">Reversal</div>
+      <div class="pricing-desc">Complete 90-day transformation program</div>
+      <div class="pricing-price">₹1,999</div>
+      <div class="pricing-period">Full 90-day program</div>
+      <ul class="pricing-features">
+        <li>Everything in Starter</li>
+        <li>6 Module Video Course</li>
+        <li>Personalized Diet Plan</li>
+        <li>Weekly Check-in Calls</li>
+        <li>Yoga & Movement Protocol</li>
+        <li>Stress & Sleep Protocol</li>
+        <li>WhatsApp Support</li>
+      </ul>
+      <a href="#booking" class="btn-primary pricing-btn">Join Program →</a>
+      <p style="font-size:0.75rem; color:var(--ink-soft); margin-top:0.5rem;">Launch price: ₹199 for first 50 members</p>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-name">Premium</div>
+      <div class="pricing-desc">Maximum support for complex cases</div>
+      <div class="pricing-price">₹4,999</div>
+      <div class="pricing-period">6-month package</div>
+      <ul class="pricing-features">
+        <li>Everything in Reversal</li>
+        <li>Bi-weekly 1-on-1 Calls</li>
+        <li>Advanced Ayurvedic Protocol</li>
+        <li>Family Health Plan</li>
+        <li>Priority WhatsApp Support</li>
+        <li>Lifetime Community Access</li>
+      </ul>
+      <a href="#booking" class="btn-primary pricing-btn">Get Premium →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label reveal">About the Doctor</div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-avatar">DD</div>
+        <div style="font-family:var(--font-serif); font-size:1.3rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem;">Dr. Dattappayya Desai</div>
+        <div style="font-size:0.82rem; color:var(--ink-soft); margin-bottom:1.5rem;">BAMS · Gadag, Karnataka · Est. 1976</div>
+        <div class="credentials">
+          <div class="cred"><div class="cred-dot"></div><span>BAMS — DGM Ayurvedic Medical College, Gadag (1994–2000)</span></div>
+          <div class="cred"><div class="cred-dot"></div><span>14 years as Medical Officer & Deputy Manager, Suzlon Global Services</span></div>
+          <div class="cred"><div class="cred-dot"></div><span>Occupational Health & Emergency Management specialist</span></div>
+          <div class="cred"><div class="cred-dot"></div><span>AI-powered Health Education pioneer for Kannada-speaking patients</span></div>
+          <div class="cred"><div class="cred-dot"></div><span>Serving Karnataka & Andhra Pradesh industrial communities</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <h3>25 years of observing what mainstream medicine gets wrong — then building a better answer.</h3>
+      <p>Dr. Desai is not a conventional doctor. He spent a quarter-century watching patients receive prescriptions for conditions that never needed prescriptions — only lifestyle change.</p>
+      <p>After 14 years in corporate occupational health at Suzlon Global Services, managing medical care for thousands of industrial workers across Karnataka and Andhra Pradesh, he emerged with one conviction: most chronic diseases are reversible. The system just doesn't incentivize telling you that.</p>
+      <p>In 2021, he left corporate life to build what he always wanted to — a direct, honest, science-backed resource for Indians who want to be free from the vicious cycle of lifelong medicines.</p>
+      <p>His 90-day Diabetes & BP Reversal Program is the distillation of everything he has learned: classical Ayurveda, modern lifestyle medicine, and the plain-spoken care of a trusted family doctor.</p>
+      <div class="about-philosophy">
+        <p>"The human body heals itself — when given the right lifestyle, food, movement, and peace of mind. My job is simply to teach you how."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog" id="blog">
+  <div class="blog-header reveal">
+    <div class="section-label">Health Blog</div>
+    <h2 class="section-title">Knowledge that <em>empowers.</em></h2>
+    <p class="section-sub">Weekly articles on diabetes reversal, blood pressure management, Ayurveda, and lifestyle medicine — in Kannada & English.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card reveal">
+      <div class="blog-image">🍚</div>
+      <div class="blog-content">
+        <div class="blog-tag">Diabetes Reversal</div>
+        <h4>Why Your Roti Might Be Better Than Brown Rice for Blood Sugar</h4>
+        <p>Traditional Indian wheat roti has a lower glycemic load than most brown rice varieties. Here's the science behind why grandma's diet was smarter.</p>
+        <div class="blog-date">May 10, 2026 · 5 min read</div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-image">😴</div>
+      <div class="blog-content">
+        <div class="blog-tag">Sleep & Stress</div>
+        <h4>The Single Most Ignored Cause of High Blood Pressure</h4>
+        <p>Chronic poor sleep raises cortisol, which constricts blood vessels. Most BP patients are never asked about their sleep. They should be.</p>
+        <div class="blog-date">May 5, 2026 · 4 min read</div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-image">🌿</div>
+      <div class="blog-content">
+        <div class="blog-tag">Ayurveda</div>
+        <h4>5 Ayurvedic Herbs With Real Clinical Evidence for Diabetes</h4>
+        <p>Not all herbal supplements are equal. These five have peer-reviewed studies backing their blood sugar lowering effects — no marketing fluff.</p>
+        <div class="blog-date">April 28, 2026 · 7 min read</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:3rem;">
+    <a href="#" class="btn-secondary">View All Articles →</a>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-grid">
+    <div class="booking-content reveal">
+      <h2>Book Your <em>Health Consultation</em> Online</h2>
+      <p>Schedule a 1-on-1 video consultation with Dr. Desai from the comfort of your home. Available across India. No travel needed.</p>
+      <div class="booking-steps">
+        <div class="booking-step">
+          <div class="step-num">1</div>
+          <div>
+            <h5>Choose Your Service</h5>
+            <p>Select from consultation, 90-day program, or premium package.</p>
+          </div>
+        </div>
+        <div class="booking-step">
+          <div class="step-num">2</div>
+          <div>
+            <h5>Pick a Date & Time</h5>
+            <p>Book a slot that works for you. Evening slots available for working professionals.</p>
+          </div>
+        </div>
+        <div class="booking-step">
+          <div class="step-num">3</div>
+          <div>
+            <h5>Receive Confirmation</h5>
+            <p>Get a WhatsApp confirmation with your video call link and pre-consultation form.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="booking-card reveal">
+      <h3>Book Your Slot</h3>
+      <p class="form-sub">Fill in your details and we'll confirm within 2 hours.</p>
+      <form id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number</label>
+          <input type="tel" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service</label>
+            <select required>
+              <option value="">Select service...</option>
+              <option value="consultation">1-on-1 Consultation (₹499)</option>
+              <option value="reversal">90-Day Reversal Program (₹1,999)</option>
+              <option value="premium">Premium 6-Month (₹4,999)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Health Concern</label>
+          <select required>
+            <option value="">Select primary concern...</option>
+            <option value="diabetes">Type 2 Diabetes</option>
+            <option value="bp">High Blood Pressure</option>
+            <option value="both">Diabetes + BP</option>
+            <option value="other">Other / General Wellness</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea placeholder="Any specific concerns or current medications..."></textarea>
+        </div>
+        <button type="submit" class="btn-white-full">Book My Consultation →</button>
+      </form>
+      <div class="form-success" id="bookingSuccess">
+        <h4>✅ Booking Request Received!</h4>
+        <p>Dr. Desai's team will contact you on WhatsApp within 2 hours to confirm your slot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label reveal">Get in Touch</div>
+  <h2 class="section-title reveal">Let's start your <em>health journey.</em></h2>
+  <p class="section-sub reveal">Have questions about the program? Want to know if reversal is possible for you? Reach out directly.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Contact Information</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <h5>WhatsApp</h5>
+          <p><a href="https://wa.me/917760468635" target="_blank">+91 77604 68635</a> — Fastest response</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h5>Email</h5>
+          <p><a href="mailto:dattadeesai@gmail.com">dattadeesai@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h5>Location</h5>
+          <p>Gadag, Karnataka, India<br><span style="font-size:0.78rem; color:rgba(255,255,255,0.4);">Online consulting available across India</span></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🎬</div>
+        <div>
+          <h5>YouTube</h5>
+          <p><a href="https://www.youtube.com/@dr.dattappayyadesai1323" target="_blank">Dr. Dattappayya Desai</a><br><span style="font-size:0.78rem; color:rgba(255,255,255,0.4);">Free health education in Kannada & English</span></p>
+        </div>
+      </div>
+      <div style="margin-top:2rem; padding:1.5rem; background:rgba(255,255,255,0.04); border-radius:16px; border:1px solid rgba(255,255,255,0.1);">
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.7;">
+          <strong style="color:#fff;">Response Time:</strong> WhatsApp messages are typically answered within 2 hours during business hours (9 AM — 7 PM IST). Email responses within 24 hours.
+        </p>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <h3>Send a Message</h3>
+      <p class="form-sub">Prefer to write first? Use this form and we'll get back to you.</p>
+      <form id="contactForm" onsubmit="handleContact(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your surname" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select required>
+            <option value="">Select a topic...</option>
+            <option value="consultation">Book a Consultation</option>
+            <option value="program">90-Day Program Inquiry</option>
+            <option value="products">Health Products</option>
+            <option value="general">General Question</option>
+            <option value="partnership">Business Partnership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Tell us about your health goals or questions..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary form-submit">Send Message →</button>
+      </form>
+      <div class="form-success" id="contactSuccess">
+        <h4>✅ Message Sent Successfully!</h4>
+        <p>Dr. Desai's team will respond within 24 hours. Check your WhatsApp for faster communication.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">1B Health <span>Asset</span></div>
+  <p>© 2026 Dr. Dattappayya Desai · BAMS · Gadag, Karnataka · Online Health Consulting</p>
+  <div class="footer-links">
+    <a href="mailto:dattadeesai@gmail.com">Email</a>
+    <a href="https://wa.me/917760468635" target="_blank">WhatsApp</a>
+    <a href="https://www.youtube.com/@dr.dattappayyadesai1323" target="_blank">YouTube</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // Scroll reveal animation
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.1 });
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // Form handlers
+  function handleContact(e) {
+    e.preventDefault();
+    document.getElementById('contactSuccess').classList.add('show');
+    document.getElementById('contactForm').reset();
+    setTimeout(() => {
+      document.getElementById('contactSuccess').classList.remove('show');
+    }, 5000);
+  }
+
+  function handleBooking(e) {
+    e.preventDefault();
+    document.getElementById('bookingSuccess').classList.add('show');
+    document.getElementById('bookingForm').reset();
+    setTimeout(() => {
+      document.getElementById('bookingSuccess').classList.remove('show');
+    }, 5000);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Close mobile menu on scroll
+  window.addEventListener('scroll', () => {
+    const menu = document.getElementById('mobileMenu');
+    if (menu.style.display === 'block') {
+      menu.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
